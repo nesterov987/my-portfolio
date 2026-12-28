@@ -25,16 +25,25 @@ body {
 }
 
 .logo {
-    font-weight: 600;
-    font-size: 18px;
-    letter-spacing: 0.5px;
-    color: white;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: #f1f5f9;
+}
+
+.logo span {
+    color: #3b82f6;
 }
 
 .header {
     background-color: black;
     width: 100%;
     height: 4rem;
+    transition: transform 0.35s ease;
+}
+
+.header.header-hidden {
+    transform: translateY(-100%);
 }
 
 .container {
@@ -49,30 +58,37 @@ body {
 .navLinks {
     display: flex;
     align-items: center;
-    gap: 2rem;
+    justify-content: center;
+    gap: 1rem;
 }
 
 .navLinks a {
     text-decoration: none;
-    color: white;
+    color: #e5e7eb;
     font-weight: 500;
-    position: relative;
+    font-size: 0.95rem;
+
+    padding: 10px 20px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+
+    background: rgba(255,255,255,0.04);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+
+    transition: all 0.25s ease;
 }
 
-.navLinks a::after {
-    content: "";
-    position:absolute;
-    bottom: -1px;
-    left:0;
-    width: 0;
-    height: 2px;
-    background-color: #3498db;
-    transition: width 0.3s ease;
-    
+.navLinks a:hover {
+    background: rgba(59,130,246,0.15);
+    border-color: #3b82f6;
+    color: #60a5fa;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(59,130,246,0.15);
 }
 
-.navLinks a:hover::after {
-    width: 100%;
+.navLinks a:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 3px;
 }
 
 
@@ -174,7 +190,7 @@ body {
 }
 
 .techStack {
-    padding: 80px 0;
+    padding-bottom: 40px;
     text-align: center;
 }
 
@@ -202,9 +218,6 @@ body {
 .stackCard img {
     width: 4rem;
     margin-bottom: 1.3rem;
-
-    filter: grayscale(100%);
-    opacity: 0.7;
     transition: 0.3s;
 }
 
@@ -373,20 +386,58 @@ body {
 
 .lightbox {
     display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+
+    background: rgba(0, 0, 0, 0.9);
+
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
 }
 
 .lightbox.active {
     display: flex;
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: 0;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 85vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.lightbox button {
+    position: absolute;
+    border: none;
+    background: rgba(255,255,255,0.1);
+    color: white;
+    cursor: pointer;
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-size: 24px;
+}
+
+.lightboxClose {
+    top: 20px;
+    right: 25px;
+}
+
+.lightboxPrev {
+    left: 20px;
+}
+
+.lightboxNext {
+    right: 20px;
 }
 
 @media (max-width: 1170px) {
     .projectsGrid {
         grid-template-columns: repeat(2, minmax(355px, 1fr));
+        margin: 0 auto;
     }
 }
 
@@ -400,10 +451,6 @@ body {
 
 
 @media (max-width: 800px) {
-.hero .container {
-    flex-direction: column;
-    text-align: center;
-}
 
 .heroTitle {
     font-size: 3rem;
@@ -417,6 +464,19 @@ body {
     filter: grayscale(0%);
     opacity: 1; 
 }
+
+.projectsGrid {
+    grid-template-columns: repeat(1, minmax(355px, 450px));
+    justify-content: center;
+}
+
+.hero .container {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
 }
 
 @media (max-width: 700px) {
@@ -428,6 +488,9 @@ body {
         padding-left: 15px;
         padding-right: 15px;
     }
+    .techStack {
+        padding-bottom: 30px;
+    }
 }
 
 
@@ -436,16 +499,35 @@ body {
     body {
         overflow-x: hidden;
     }
+    .logo {
+        display: none;
+    }
+    .navLinks {
+        display: flex;
+        width: 100%;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .navLinks a {
+        flex: 1;
+        text-align: center;
+    }
+
+    #projects{
+        padding-top: 25px;
+    }
+    #projects h2 {
+        margin-bottom: 75px;
+    }
     .header {
         position: fixed;
         top: 0;
         width: 100%;
         z-index: 1000;
         background: black;
-        transition: transform 0.3s ease;
-    }
-    .header.headerHidden {
-        transform: translateY(-100%);
+
     }
     .navLinks a::after {
         display: none;
@@ -455,9 +537,6 @@ body {
         border-radius: 6px;
     }
 
-    .navLinks a:hover {
-        background: #1f2937;
-    }
 
     .btnContact {
         border: none
@@ -474,18 +553,13 @@ body {
         grid-template-columns: repeat(2, minmax(100px, 190px));
         gap: 15px;
     }
-    .projectsGrid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.2rem;
-    align-items: start;
-}
+    
     .hero .container {
     flex-direction: column;
     
 }
     .header .container {
-        flex-direction: column;
+        flex-direction: row;
         gap: 0px;
         align-items: center
         
