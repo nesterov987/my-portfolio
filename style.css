@@ -1,0 +1,504 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+html {
+    scroll-behavior: smooth;
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: sans-serif;
+    font-family: 'Montserrat', 'Arial', sans-serif;
+    font-size: 16px;
+    font-size: 1rem;
+    margin: 0;
+    line-height: 1.6;
+
+    color: #e5e7eb;
+    background: radial-gradient(circle at 20% 30%, 
+    #0f172a, #020617 60%);
+}
+
+.logo {
+    font-weight: 600;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+    color: white;
+}
+
+.header {
+    background-color: black;
+    width: 100%;
+    height: 4rem;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+    
+}
+
+
+
+.navLinks {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.navLinks a {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    position: relative;
+}
+
+.navLinks a::after {
+    content: "";
+    position:absolute;
+    bottom: -1px;
+    left:0;
+    width: 0;
+    height: 2px;
+    background-color: #3498db;
+    transition: width 0.3s ease;
+    
+}
+
+.navLinks a:hover::after {
+    width: 100%;
+}
+
+
+
+.hero {
+    padding: 100px 0;
+    min-height: 10vh;
+    display: flex;
+    align-items: center;
+}
+
+.heroDescription {
+    max-width: 500px;
+    color: #cbd5e1;
+}
+
+.hero .container {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: center;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    height: 100%; 
+    align-items: center;
+}
+
+.heroTitle {
+    font-weight: 800;
+    font-size: 4.8rem;
+    margin-bottom: 0.8rem ;
+}
+
+
+.heroText {
+    flex: 1;    
+    max-width: 550px; 
+    animation: fadeUp 1s ease forwards;
+    opacity: 0;
+}
+
+@keyframes fadeUp {
+    from {
+        transform: translateY(40px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.representation {
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+}
+
+.spanWeight {
+    font-weight: 600;
+}
+
+
+.flexible {
+    display: block;      
+    margin-top: 15px;      
+}
+
+.heroTagline {
+    display: block;
+    margin-bottom: 7px;
+}
+
+.heroImage {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    padding: 0 20px;
+    position: relative;
+}
+
+
+.heroImage img {
+    max-width: 500px;
+    width: 100%;
+    height: auto;
+
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.heroImage img:hover {
+    transform: scale(1.03) rotate(1deg);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+}
+
+.techStack {
+    padding: 80px 0;
+    text-align: center;
+}
+
+.techStack h2 {
+    font-size: 2rem;
+    
+}
+
+.stackCard {
+    border: 1px solid;
+    padding: 30px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.03);
+    cursor: default;
+
+
+    transition: 0.3s;
+}
+
+.stackCard:hover {
+    transform: translateY(-8px);
+    border-color: #3b82f6;
+}
+
+.stackCard img {
+    width: 4rem;
+    margin-bottom: 1.3rem;
+
+    filter: grayscale(100%);
+    opacity: 0.7;
+    transition: 0.3s;
+}
+
+.stackCard:hover img {
+    filter: grayscale(0%);
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.techStack .container {
+    display: flex;
+    flex-direction: column;
+    
+}
+
+.stackText {
+    flex: 0 0 50%;
+}
+
+.stackText h2 {
+    font-size: 3rem;
+}
+
+.stackGrid {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 30px;
+    justify-content: center;
+    margin-top: 2.6rem;
+}
+
+#projects {
+    padding-top: 3rem;
+}
+
+.projectsGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 1.2rem;
+    align-items: stretch;
+}
+
+#projects .container {
+    text-align: center;
+    max-width: 1417px;
+}
+
+#projects h2 {
+    font-size: 3rem;
+    margin-bottom: 6rem;
+    color: rgb(201, 197, 197);
+}
+
+#projects h3 {
+    color: rgb(237, 231, 231);
+    font-size: 1.6rem;
+    margin-bottom: 0.8rem;
+    margin-top: 0.5rem;
+}
+
+#projects p {
+    letter-spacing: 0.5px;
+    line-height: 1.5;
+    color: #cbd5f5;
+}
+
+.projectCard {
+    background: linear-gradient(145deg, #1a2238, #141a2e);
+    padding: 20px;
+    border-radius: 20px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(6px);
+}
+
+
+.projectCard:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+}
+
+.projectImage img {
+    width: 100%;
+    border-radius: 10px;
+    transition: transform 0.4s ease;
+}
+
+.projectCard:hover img {
+    transform: scale(1.05);
+}
+
+.weatherImage {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.weatherImage img {
+    width: 25%;
+    height: auto;
+}
+
+
+.btn {
+    padding: 14px 22px;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.04);
+    display: inline-block;
+    color: #e0e6ff;
+    margin-top: 0;
+    transition: all 0.3s ease;
+    border-radius: 0.7rem;
+
+    font-family: 'Montserrat', 'Arial', sans-serif;
+    font-size: 16px;
+}
+
+.btn:hover {
+    background: rgba(255, 77, 77, 0.15);
+    color: #ff6b6b;
+    border-color: #ff4d4d;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(255,77,77,0.25);
+}
+
+.projectTech {
+    display: flex;
+    justify-content: center;
+    gap: 1.9rem;
+}
+
+.techItem img {
+    width: 3.2rem;
+}
+
+.techItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    margin: 0.3rem 0;
+}
+
+.techItem p {
+    margin: 0;
+    font-size: 14px;
+    color: #cbd5ff;
+}
+
+.projectButtons {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-top: 0.8rem;
+}
+
+
+
+.lightbox {
+    display: none;
+}
+
+.lightbox.active {
+    display: flex;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+}
+
+
+@media (max-width: 900px) {
+    .heroTitle {
+        font-size: 3rem;
+    }
+}
+
+
+
+@media (max-width: 800px) {
+.hero .container {
+    flex-direction: column;
+    text-align: center;
+}
+
+.heroTitle {
+    font-size: 3rem;
+}
+
+.heroImage {
+    margin-top: 20px;
+}
+}
+
+
+/* ПОД ТЕЛЕФОН */
+@media (max-width: 500px) { 
+    body {
+        overflow-x: hidden;
+    }
+    .header {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 1000;
+        background: black;
+        transition: transform 0.3s ease;
+    }
+    .header.headerHidden {
+        transform: translateY(-100%);
+    }
+    .navLinks a::after {
+        display: none;
+    }
+    .navLinks a {
+        padding: 6px 12px;
+        border-radius: 6px;
+    }
+
+    .navLinks a:hover {
+        background: #1f2937;
+    }
+
+    .btnContact {
+        border: none
+    }
+    .hero{ 
+        padding-top: 5.4rem;
+        padding-bottom: 0;
+        
+    }
+    .heroDescription {
+    line-height: 1.6;
+}   
+    .stackGrid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+    .projectsGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+    align-items: start;
+}
+    .hero .container {
+    flex-direction: column;
+    
+}
+    .header .container {
+        flex-direction: column;
+        gap: 0px;
+        align-items: center
+        
+    }
+    .logo {
+        margin-top: 0.2rem;
+    }
+    .btnContact {
+        border: 0;
+    }
+    .techStack {
+        padding-top: 50px;
+    }
+    .stackText h2 {
+        font-size: 2.5rem;
+    }
+    .heroTitle {
+        font-size: 2.4rem;
+        text-align: center;
+    }
+    #projects .container h2 {
+        font-size: 2.7rem;
+    }
+    .representation {
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-align: center;
+    }   
+    .heroDescription {
+    font-size: 0.95rem;
+    color: #cbd5e1;
+    text-align: left;
+    margin-left: 0.7rem;
+    }  
+    .logo span {
+        color: #3b82f6;
+    }
+}
