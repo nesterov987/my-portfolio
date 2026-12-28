@@ -384,6 +384,12 @@ body {
     right: 0;
 }
 
+@media (max-width: 1170px) {
+    .projectsGrid {
+        grid-template-columns: repeat(2, minmax(355px, 1fr));
+    }
+}
+
 
 @media (max-width: 900px) {
     .heroTitle {
@@ -406,6 +412,22 @@ body {
 .heroImage {
     margin-top: 20px;
 }
+
+.stackCard img {
+    filter: grayscale(0%);
+    opacity: 1; 
+}
+}
+
+@media (max-width: 700px) {
+    .stackGrid {
+        grid-template-columns: repeat(3, minmax(140px, 180px));
+        gap: 15px;
+    }
+    .stackCard {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
 }
 
 
@@ -449,7 +471,7 @@ body {
     line-height: 1.6;
 }   
     .stackGrid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(100px, 190px));
         gap: 15px;
     }
     .projectsGrid {
